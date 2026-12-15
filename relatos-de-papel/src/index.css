@@ -1,5 +1,6 @@
 
 @import "tailwindcss";
+@import "./libs/ui/styles/theme.css";
 
 :root {
   --text: #6b6375;

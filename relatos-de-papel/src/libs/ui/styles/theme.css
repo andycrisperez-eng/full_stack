@@ -1,0 +1,20 @@
+/*
+ * Tokens de color de la librería UI.
+ * Cada --color-* genera sus utilidades de Tailwind (bg-primary, text-primary, ring-primary...).
+ * Para cambiar la paleta de Relatos de Papel basta con editar estos valores.
+ */
+@theme {
+  --color-primary: #4f46e5;
+  --color-primary-contrast: #ffffff;
+
+  --color-foreground: #18181b;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #52525b;
+  --color-border: #e4e4e7;
+  --color-surface: #ffffff;
+
+  --color-info: #0369a1;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+}
