@@ -3,19 +3,13 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom'
 import { ArrowRight, BookOpen, Minus, Plus, Trash2, X } from 'lucide-react'
 import { useCart } from '../hooks/useCart.js'
 import { Button } from '../libs/ui/index.js'
+import { OrderTotals } from '../components/OrderTotals.jsx'
 import { BookCover } from '../components/BookCover.jsx'
 import { formatPrice } from '../utils/format.js'
 
-const SHIPPING_COST = 3
-
 export function Cart() {
   const navigate = useNavigate()
-  const { items, count, updateQuantity, removeItem, isOpen, closeCart } = useCart()
-  const availableItems = items.filter((item) => item.stock > 0 && item.quantity <= item.stock)
-  const hasUnavailableItems = availableItems.length !== items.length
-  const subtotal = availableItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
-  const shipping = availableItems.length > 0 ? SHIPPING_COST : 0
-  const total = subtotal + shipping
+  const { items, count, updateQuantity, removeItem, isOpen, closeCart, hasUnavailableItems, canCheckout } = useCart()
 
   useEffect(() => {
     if (!isOpen) return undefined
@@ -126,20 +120,7 @@ export function Cart() {
             </ul>
 
             <div className="ml-auto mt-5 w-full max-w-sm shrink-0 border-t border-border pt-4">
-              <dl className="space-y-2">
-              <div className="flex justify-between gap-4">
-                <dt>Subtotal</dt>
-                <dd>{formatPrice(subtotal)}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt>Envío</dt>
-                <dd>{formatPrice(shipping)}</dd>
-              </div>
-              <div className="flex justify-between gap-4 border-t border-border pt-2 text-lg font-bold">
-                <dt>Total</dt>
-                <dd>{formatPrice(total)}</dd>
-              </div>
-              </dl>
+              <OrderTotals />
             </div>
 
             <div className="mt-5 flex shrink-0 flex-wrap justify-between gap-3">
@@ -150,10 +131,10 @@ export function Cart() {
               severity="contrast"
               size="lg"
               rounded
-              disabled={hasUnavailableItems || availableItems.length === 0}
+              disabled={!canCheckout}
                 onClick={() => {
                   closeCart()
-                  navigate('/login')
+                  navigate('/checkout')
                 }}
               >
                 Tramitar pedido

@@ -5,7 +5,7 @@ import { formatPrice } from '../utils/format.js'
 import { SearchBar } from './SearchBar.jsx'
 
 export function Header() {
-  const { count: cartCount, total: cartTotal, isOpen, openCart } = useCart()
+  const { count: cartCount, subtotal: cartTotal, isOpen, openCart } = useCart()
 
   return (
     <header className="bg-muted font-sans text-foreground">

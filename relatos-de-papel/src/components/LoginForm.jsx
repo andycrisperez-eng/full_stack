@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link,useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useCart } from "../hooks/useCart.js";
 import "../styles/Login.css";
 
 function LoginForm() {
@@ -8,6 +9,8 @@ function LoginForm() {
   const [error, setError] = useState(false);
 
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const { changeAccount } = useCart();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -28,8 +31,8 @@ function LoginForm() {
         })
       );
 
-      // Redirigir al perfil
-      navigate("/profile", { replace: true });
+      changeAccount(email);
+      navigate(state?.from === "/checkout" ? "/checkout" : "/profile", { replace: true });
 
     } else {
       setError(true);
