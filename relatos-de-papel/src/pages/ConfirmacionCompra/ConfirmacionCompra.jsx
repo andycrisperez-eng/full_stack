@@ -1,5 +1,5 @@
 
-import { Check, CheckCircle, BookOpen } from 'lucide-react'
+import { Check, CircleChevronRight } from 'lucide-react'
 import './ConfirmacionCompra.css'
 
 const formatoMoneda = new Intl.NumberFormat('es-ES', {
@@ -13,19 +13,20 @@ function ConfirmacionCompra({
     onVolverInicio
 }) {
 
-    // No mostrar una confirmación si no existe un pedido
     if (!pedido) {
         return (
             <section className="confirmacion-compra">
+
                 <h1>No hay ningún pedido confirmado</h1>
 
                 <button
                     type="button"
-                    className="confirmacion-boton-principal"
+                    className="confirmacion-boton"
                     onClick={onVolverInicio}
                 >
                     Volver al inicio
                 </button>
+
             </section>
         )
     }
@@ -35,96 +36,103 @@ function ConfirmacionCompra({
 
             {/* PASOS DEL PROCESO DE COMPRA */}
 
-            <div className="confirmacion-pasos">
+            <div
+                className="confirmacion-pasos"
+                aria-label="Pasos del proceso de compra"
+            >
 
-                {['Envío', 'Pago', 'Confirmación'].map(paso => (
-                    <div
-                        key={paso}
-                        className="confirmacion-paso"
-                    >
-                        <CheckCircle
-                            size={26}
-                            aria-hidden="true"
-                        />
+                <div className="confirmacion-paso">
+                    <span className="confirmacion-circulo" />
+                    <span>1. Envío</span>
+                </div>
 
-                        <span>{paso}</span>
-                    </div>
-                ))}
+                <span className="confirmacion-linea" />
+
+                <div className="confirmacion-paso">
+                    <span className="confirmacion-circulo" />
+                    <span>2. Pago</span>
+                </div>
+
+                <span className="confirmacion-linea" />
+
+                <div
+                    className="confirmacion-paso activo"
+                    aria-current="step"
+                >
+                    <span className="confirmacion-circulo" />
+                    <span>3. Confirmación</span>
+                </div>
 
             </div>
 
-            {/* CONFIRMACION DEL PEDIDO */}
+            {/* TITULO PRINCIPAL */}
+
+            <h1>
+                ¡Tu compra ha sido procesada con éxito!
+            </h1>
+
+            {/* ICONO DE CONFIRMACION */}
 
             <div className="confirmacion-icono">
+
                 <Check
-                    size={54}
-                    strokeWidth={3}
+                    strokeWidth={4}
                     aria-hidden="true"
                 />
+
             </div>
 
-            <h1>¡Gracias por tu compra!</h1>
+            {/* AGRADECIMIENTO */}
+
+            <h2>¡Gracias por tu compra!</h2>
 
             <p className="confirmacion-numero">
-                Pedido: <strong>{pedido.id}</strong>
+                Pedido n.º {pedido.id}
             </p>
 
-            <p>
-                Tu pedido se ha realizado correctamente.
-            </p>
+            {/* CORREO DEL USUARIO */}
 
-            <p>
+            <p className="confirmacion-correo">
                 Correo asociado al pedido: {pedido.userEmail}
             </p>
 
-            {/* PRODUCTOS DEL PEDIDO */}
+            {/* INFORMACION DE LOS PRODUCTOS */}
 
             <div className="confirmacion-resumen">
-
-                <h2>Resumen de tu pedido</h2>
 
                 {pedido.items.map(producto => (
 
                     <article
-                        key={producto.id}
+                        key={`${producto.id}-${producto.format}`}
                         className="confirmacion-producto"
                     >
 
-                        {producto.cover ? (
-                            <img
-                                src={producto.cover}
-                                alt={producto.title}
-                            />
-                        ) : (
-                            <BookOpen
-                                size={42}
-                                aria-hidden="true"
-                            />
-                        )}
+                        <h3>
 
-                        <div className="confirmacion-producto-info">
+                            {producto.title}
 
-                            <h3>{producto.title}</h3>
+                            {' ('}
 
-                            <p>
-                                Formato: {
-                                    producto.format === 'digital'
-                                        ? 'Digital'
-                                        : 'Físico'
-                                }
-                            </p>
+                            {producto.format === 'digital'
+                                ? 'Digital'
+                                : 'Físico'}
 
-                            <p>
-                                Cantidad: {producto.quantity}
-                            </p>
+                            {')'}
 
-                        </div>
+                        </h3>
 
-                        <strong>
-                            {formatoMoneda.format(
-                                producto.price * producto.quantity
-                            )}
-                        </strong>
+                        <p>
+                            Cantidad: {producto.quantity}
+                        </p>
+
+                        <p>
+                            Importe: {
+                                formatoMoneda.format(
+                                    producto.price *
+                                    producto.quantity
+                                )
+                            }
+                        </p>
 
                     </article>
 
@@ -132,7 +140,7 @@ function ConfirmacionCompra({
 
                 <div className="confirmacion-total">
 
-                    <span>Total del pedido</span>
+                    <strong>Total:</strong>
 
                     <strong>
                         {formatoMoneda.format(pedido.total)}
@@ -140,26 +148,37 @@ function ConfirmacionCompra({
 
                 </div>
 
+                <div className="confirmacion-ver-orden">
+
+                    <button
+                        type="button"
+                        className="confirmacion-boton"
+                        onClick={() => onVerOrden(pedido.id)}
+                    >
+                        Ver orden
+                    </button>
+
+                </div>
+
             </div>
 
-            {/* ACCIONES */}
+            {/* VOLVER AL CATALOGO */}
 
             <div className="confirmacion-acciones">
 
                 <button
                     type="button"
-                    className="confirmacion-boton-secundario"
-                    onClick={() => onVerOrden(pedido.id)}
-                >
-                    Ver orden
-                </button>
-
-                <button
-                    type="button"
-                    className="confirmacion-boton-principal"
+                    className="confirmacion-boton confirmacion-boton-inicio"
                     onClick={onVolverInicio}
                 >
+
                     Volver al inicio
+
+                    <CircleChevronRight
+                        size={22}
+                        aria-hidden="true"
+                    />
+
                 </button>
 
             </div>

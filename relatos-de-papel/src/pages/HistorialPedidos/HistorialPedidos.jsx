@@ -1,13 +1,41 @@
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Package, ChevronDown, ChevronUp } from 'lucide-react'
+import { CircleChevronRight } from 'lucide-react'
+
+import {
+    actualizarPedido,
+    obtenerPedidos
+} from '../../utils/orderStorage.js'
+
 import './HistorialPedidos.css'
 
 const formatoMoneda = new Intl.NumberFormat('es-ES', {
     style: 'currency',
     currency: 'EUR'
 })
+
+function formatoFecha(fecha) {
+
+    const [anio, mes, dia] = fecha.slice(0, 10).split('-')
+
+    return `${dia}/${mes}/${anio}`
+}
+
+function fechaLocal(fecha) {
+
+    const anio = fecha.getFullYear()
+
+    const mes = String(
+        fecha.getMonth() + 1
+    ).padStart(2, '0')
+
+    const dia = String(
+        fecha.getDate()
+    ).padStart(2, '0')
+
+    return `${anio}-${mes}-${dia}`
+}
 
 function HistorialPedidos({
     pedidos = [],
@@ -16,26 +44,194 @@ function HistorialPedidos({
 
     const navigate = useNavigate()
 
+    const [pedidosActualizados, setPedidosActualizados] =
+        useState(null)
+
     const [pedidoSeleccionado, setPedidoSeleccionado] =
         useState(null)
 
-    // Recuperar únicamente los pedidos del usuario autenticado
-    const pedidosUsuario = pedidos.filter(pedido =>
+    const [formulario, setFormulario] = useState(null)
+
+    const [mensaje, setMensaje] = useState('')
+
+    const [periodo] = useState(() => {
+
+        const hoy = new Date()
+        const desde = new Date(hoy)
+
+        desde.setDate(desde.getDate() - 29)
+
+        return {
+            desde: fechaLocal(desde),
+            hasta: fechaLocal(hoy)
+        }
+    })
+
+    // Pedidos originales y nuevos pedidos actualizados
+
+    const pedidosUsuario = (
+        pedidosActualizados ?? pedidos
+    ).filter(pedido =>
         emailUsuario &&
         pedido.userEmail?.toLowerCase() ===
         emailUsuario.toLowerCase()
     )
 
-    // Ordenar desde el pedido más reciente
     const pedidosOrdenados = [...pedidosUsuario].sort(
         (a, b) => Date.parse(b.date) - Date.parse(a.date)
     )
 
+    const pedidosUltimoMes = pedidosOrdenados.filter(
+        pedido => {
+
+            const fecha = pedido.date.slice(0, 10)
+
+            return fecha >= periodo.desde &&
+                   fecha <= periodo.hasta
+        }
+    ).length
+
+    const detalle = pedidosOrdenados.find(
+        pedido => pedido.id === pedidoSeleccionado
+    )
+
+    // Acciones disponibles según el estado
+
+    function obtenerAcciones(estado) {
+
+        switch (estado) {
+
+            case 'En preparación':
+                return ['Rastrear', 'Cancelar']
+
+            case 'Enviado':
+                return ['Rastrear']
+
+            case 'Entregado':
+                return [
+                    'Reportar problema',
+                    'Escribir reseña'
+                ]
+
+            default:
+                return []
+        }
+    }
+
+    // Consultar el detalle de un pedido
+
     function verDetalle(id) {
+
+        setFormulario(null)
+        setMensaje('')
 
         setPedidoSeleccionado(anterior =>
             anterior === id ? null : id
         )
+    }
+
+    // Actualizar los pedidos de la pantalla
+
+    function recargarPedidos() {
+
+        setPedidosActualizados(
+            obtenerPedidos(emailUsuario)
+        )
+    }
+
+    // Ejecutar las acciones
+
+    function ejecutarAccion(pedido, accion) {
+
+        setMensaje('')
+        setFormulario(null)
+
+        if (accion === 'Rastrear') {
+
+            setPedidoSeleccionado(pedido.id)
+
+            setMensaje(
+                `Estado registrado: ${pedido.status}. ` +
+                'No hay información de seguimiento del transportista.'
+            )
+
+            return
+        }
+
+        if (accion === 'Cancelar') {
+
+            const confirmar = window.confirm(
+                `¿Deseas cancelar el pedido ${pedido.id}?`
+            )
+
+            if (!confirmar) return
+
+            try {
+
+                actualizarPedido(
+                    emailUsuario,
+                    pedido.id,
+                    'Cancelar'
+                )
+
+                recargarPedidos()
+
+                setPedidoSeleccionado(pedido.id)
+
+                setMensaje(
+                    'Pedido cancelado correctamente.'
+                )
+
+            } catch (error) {
+
+                setMensaje(error.message)
+            }
+
+            return
+        }
+
+        // Abrir formulario de incidencia o reseña
+
+        setPedidoSeleccionado(pedido.id)
+
+        setFormulario({
+            id: pedido.id,
+            accion,
+            texto: accion === 'Reportar problema'
+                ? pedido.incidencia?.texto ?? ''
+                : pedido.resena?.texto ?? ''
+        })
+    }
+
+    // Guardar incidencia o reseña
+
+    function guardarFormulario(evento) {
+
+        evento.preventDefault()
+
+        try {
+
+            actualizarPedido(
+                emailUsuario,
+                formulario.id,
+                formulario.accion,
+                formulario.texto
+            )
+
+            recargarPedidos()
+
+            setMensaje(
+                formulario.accion === 'Reportar problema'
+                    ? 'Incidencia guardada localmente.'
+                    : 'Reseña guardada localmente.'
+            )
+
+            setFormulario(null)
+
+        } catch (error) {
+
+            setMensaje(error.message)
+        }
     }
 
     function volverAlInicio() {
@@ -48,27 +244,33 @@ function HistorialPedidos({
             <h1>Mis pedidos</h1>
 
             <p className="historial-descripcion">
-                Consulta el historial y los detalles
-                de tus compras.
+
+                {pedidosUltimoMes}
+
+                {pedidosUltimoMes === 1
+                    ? ' Pedido'
+                    : ' Pedidos'}
+
+                {' en el último mes'}
+
             </p>
 
             {!emailUsuario ? (
 
-                <div className="historial-vacio">
-                    <p>Debes iniciar sesión para consultar tus pedidos.</p>
-                </div>
+                <p>
+                    Debes iniciar sesión para consultar
+                    tus pedidos.
+                </p>
 
             ) : pedidosOrdenados.length === 0 ? (
 
                 <div className="historial-vacio">
 
-                    <Package size={65} aria-hidden="true" />
-
                     <h2>No tienes pedidos registrados</h2>
 
                     <p>
-                        Tus compras aparecerán aquí
-                        cuando realices un pedido.
+                        Tus compras aparecerán aquí cuando
+                        realices un pedido.
                     </p>
 
                 </div>
@@ -96,29 +298,38 @@ function HistorialPedidos({
 
                                 <tr key={pedido.id}>
 
-                                    <td>{pedido.id}</td>
+                                    <td>
 
-                                    <td>{pedido.date}</td>
+                                        <button
+                                            type="button"
+                                            className="historial-pedido-id"
+                                            title={pedido.id}
+                                            aria-expanded={
+                                                pedidoSeleccionado === pedido.id
+                                            }
+                                            aria-controls="historial-detalle"
+                                            onClick={() =>
+                                                verDetalle(pedido.id)
+                                            }
+                                        >
+                                            {pedido.id}
+                                        </button>
+
+                                    </td>
+
+                                    <td>
+                                        {formatoFecha(pedido.date)}
+                                    </td>
 
                                     <td>
 
-                                        {pedido.items?.length ? (
-
-                                            <ul>
-                                                {pedido.items.map(producto => (
-                                                    <li key={producto.id}>
-                                                        {producto.title}
-                                                        {' × '}
-                                                        {producto.quantity}
-                                                    </li>
-                                                ))}
-                                            </ul>
-
-                                        ) : (
-
-                                            'No registrado'
-
-                                        )}
+                                        {pedido.items?.length
+                                            ? pedido.items.map(producto =>
+                                                producto.quantity > 1
+                                                    ? `${producto.title} × ${producto.quantity}`
+                                                    : producto.title
+                                            ).join(', ')
+                                            : 'No registrado'}
 
                                     </td>
 
@@ -127,34 +338,38 @@ function HistorialPedidos({
                                     </td>
 
                                     <td>
-
-                                        <span className="historial-estado">
-                                            {pedido.status}
-                                        </span>
-
+                                        {pedido.status}
                                     </td>
 
                                     <td>
 
-                                        <button
-                                            type="button"
-                                            className="historial-boton-detalle"
-                                            onClick={() => verDetalle(pedido.id)}
-                                            aria-expanded={
-                                                pedidoSeleccionado === pedido.id
-                                            }
-                                            aria-controls="historial-detalle"
-                                        >
+                                        <div className="historial-acciones">
 
-                                            {pedidoSeleccionado === pedido.id
-                                                ? 'Ocultar detalle'
-                                                : 'Ver detalle'}
+                                            {obtenerAcciones(
+                                                pedido.status
+                                            ).map((accion, index) => (
 
-                                            {pedidoSeleccionado === pedido.id
-                                                ? <ChevronUp size={16} />
-                                                : <ChevronDown size={16} />}
+                                                <span key={accion}>
 
-                                        </button>
+                                                    {index > 0 && ' · '}
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            ejecutarAccion(
+                                                                pedido,
+                                                                accion
+                                                            )
+                                                        }
+                                                    >
+                                                        {accion}
+                                                    </button>
+
+                                                </span>
+
+                                            ))}
+
+                                        </div>
 
                                     </td>
 
@@ -170,91 +385,212 @@ function HistorialPedidos({
 
             )}
 
-            {/* DETALLE DEL PEDIDO SELECCIONADO */}
+            {/* MENSAJES DE LAS OPERACIONES */}
+
+            {mensaje && (
+                <p
+                    className="historial-mensaje"
+                    role="status"
+                >
+                    {mensaje}
+                </p>
+            )}
+
+            {/* DETALLE DEL PEDIDO */}
 
             <div id="historial-detalle">
 
-                {pedidosOrdenados
-                    .filter(pedido => pedido.id === pedidoSeleccionado)
-                    .map(pedido => (
+                {detalle && (
 
-                        <article
-                            key={pedido.id}
-                            className="historial-detalle"
-                        >
+                    <article className="historial-detalle">
 
-                            <h2>Detalle del pedido {pedido.id}</h2>
+                        <h2>
+                            Detalle del pedido {detalle.id}
+                        </h2>
 
-                            <p>Fecha: {pedido.date}</p>
+                        <p>
+                            Fecha: {formatoFecha(detalle.date)}
+                        </p>
 
-                            <p>Estado: {pedido.status}</p>
+                        <p>
+                            Estado: {detalle.status}
+                        </p>
 
-                            <p>Correo: {pedido.userEmail}</p>
+                        <p>
+                            Correo: {detalle.userEmail}
+                        </p>
 
-                            <p>
-                                Total: {formatoMoneda.format(pedido.total)}
-                            </p>
+                        <p>
+                            Total: {formatoMoneda.format(detalle.total)}
+                        </p>
 
-                            <h3>Productos</h3>
+                        <h3>Productos</h3>
 
-                            {pedido.items?.length ? (
+                        {detalle.items?.length ? (
 
-                                pedido.items.map(producto => (
+                            detalle.items.map(producto => (
 
-                                    <div
-                                        key={producto.id}
-                                        className="historial-producto"
-                                    >
+                                <div
+                                    key={`${producto.id}-${producto.format}`}
+                                    className="historial-producto"
+                                >
 
-                                        {producto.cover && (
-                                            <img
-                                                src={producto.cover}
-                                                alt={producto.title}
-                                            />
-                                        )}
+                                    {producto.cover && (
+                                        <img
+                                            src={producto.cover}
+                                            alt={producto.title}
+                                        />
+                                    )}
 
-                                        <div>
+                                    <div>
 
-                                            <strong>{producto.title}</strong>
+                                        <strong>
+                                            {producto.title}
+                                        </strong>
 
-                                            <p>Cantidad: {producto.quantity}</p>
+                                        <p>
+                                            Cantidad: {producto.quantity}
+                                        </p>
 
-                                            <p>
-                                                Precio unitario: {
-                                                    formatoMoneda.format(
-                                                        producto.price
-                                                    )
-                                                }
-                                            </p>
-
-                                        </div>
+                                        <p>
+                                            Precio unitario: {
+                                                formatoMoneda.format(
+                                                    producto.price
+                                                )
+                                            }
+                                        </p>
 
                                     </div>
 
-                                ))
+                                </div>
 
-                            ) : (
+                            ))
 
-                                <p>
-                                    No se dispone del detalle de los productos
-                                    de este pedido.
-                                </p>
+                        ) : (
 
-                            )}
+                            <p>
+                                No se dispone del detalle
+                                de los productos.
+                            </p>
 
-                        </article>
+                        )}
 
-                    ))}
+                        {detalle.incidencia && (
+
+                            <div>
+                                <h3>Incidencia registrada</h3>
+                                <p>{detalle.incidencia.texto}</p>
+                            </div>
+
+                        )}
+
+                        {detalle.resena && (
+
+                            <div>
+                                <h3>Reseña registrada</h3>
+                                <p>{detalle.resena.texto}</p>
+                            </div>
+
+                        )}
+
+                        {/* FORMULARIO DE INCIDENCIA O RESEÑA */}
+
+                        {formulario &&
+                         formulario.id === detalle.id && (
+
+                            <form
+                                className="historial-formulario"
+                                onSubmit={guardarFormulario}
+                            >
+
+                                <label htmlFor="historial-texto">
+
+                                    {formulario.accion}
+
+                                </label>
+
+                                <textarea
+                                    id="historial-texto"
+                                    rows={5}
+                                    maxLength={1000}
+                                    required
+                                    value={formulario.texto}
+                                    onChange={evento =>
+                                        setFormulario(anterior => ({
+                                            ...anterior,
+                                            texto: evento.target.value
+                                        }))
+                                    }
+                                    placeholder={
+                                        formulario.accion ===
+                                        'Reportar problema'
+                                            ? 'Describe el problema...'
+                                            : 'Escribe tu opinión...'
+                                    }
+                                />
+
+                                <small>
+                                    La información se guardará
+                                    localmente en este navegador.
+                                </small>
+
+                                <div className="historial-formulario-acciones">
+
+                                    <button type="submit">
+                                        Guardar
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setFormulario(null)
+                                        }
+                                    >
+                                        Cerrar
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        )}
+
+                        <button
+                            type="button"
+                            className="historial-cerrar-detalle"
+                            onClick={() => {
+                                setPedidoSeleccionado(null)
+                                setFormulario(null)
+                                setMensaje('')
+                            }}
+                        >
+                            Cerrar detalle
+                        </button>
+
+                    </article>
+
+                )}
 
             </div>
 
-            <button
-                type="button"
-                className="historial-boton-inicio"
-                onClick={volverAlInicio}
-            >
-                Volver al inicio
-            </button>
+            <div className="historial-pie">
+
+                <button
+                    type="button"
+                    className="historial-boton-inicio"
+                    onClick={volverAlInicio}
+                >
+
+                    Volver al inicio
+
+                    <CircleChevronRight
+                        size={22}
+                        aria-hidden="true"
+                    />
+
+                </button>
+
+            </div>
 
         </section>
     )

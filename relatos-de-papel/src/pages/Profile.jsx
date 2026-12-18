@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import ProfileInfo from "../components/ProfileInfo";
 import OrderHistory from "../components/OrderHistory";
 
-import orders from "../data/orders";
+import { obtenerPedidos } from "../utils/orderStorage.js";
 import { useCart } from "../hooks/useCart.js";
 
 import "../styles/Profile.css";
@@ -22,9 +22,7 @@ function Profile() {
   );
 
   // Obtener los pedidos del usuario
-  const userOrders = orders.filter(
-    (order) => order.userEmail === user.email
-  );
+  const userOrders = obtenerPedidos(user.email).slice(0, 5);
 
   // Cerrar sesión
   const handleLogout = () => {
@@ -48,8 +46,15 @@ function Profile() {
 
           <ProfileInfo user={user} />
 
+          <button
+              type="button"
+              className="profile-button"
+              onClick={() => navigate("/historial")}
+          >
+              Ver todos mis pedidos
+          </button>
           <OrderHistory orders={userOrders} />
-
+          
           <button
             type="button"
             className="profile-button"

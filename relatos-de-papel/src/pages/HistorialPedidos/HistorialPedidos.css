@@ -3,137 +3,183 @@
 
 .historial-pedidos {
     width: 100%;
-    max-width: 1200px;
-    min-height: 65vh;
+    max-width: 1440px;
+    min-height: 75vh;
     margin: 0 auto;
-    padding: 40px 24px;
-    color: #222222;
+    padding: 10px 28px 40px;
+    background-color: #ffffff;
+    color: #000000;
     box-sizing: border-box;
 }
 
-/* TITULO */
+/* TITULO PRINCIPAL */
 
 .historial-pedidos h1 {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 700;
-    margin-bottom: 12px;
+    line-height: 1.2;
+    margin: 0 0 6px;
 }
 
+/* CONTADOR DE PEDIDOS */
+
 .historial-pedidos .historial-descripcion {
-    color: #555555;
-    font-size: 16px;
-    margin-bottom: 30px;
+    font-size: 14px;
+    color: #000000;
+    margin: 0;
 }
 
 /* CONTENEDOR DE LA TABLA */
 
 .historial-pedidos .historial-tabla-contenedor {
     width: 100%;
+    margin-top: 55px;
     overflow-x: auto;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
 }
 
-/* TABLA DE PEDIDOS */
+/* TABLA SIN BORDES */
 
 .historial-pedidos .historial-tabla {
     width: 100%;
-    min-width: 760px;
+    max-width: 1150px;
+    min-width: 850px;
+    border: none;
     border-collapse: collapse;
     background-color: #ffffff;
     text-align: left;
+    table-layout: fixed;
 }
+
+/* ENCABEZADOS */
 
 .historial-pedidos .historial-tabla th {
-    background-color: #f3f3f3;
-    font-weight: 700;
-    padding: 18px 15px;
-    border-bottom: 1px solid #dddddd;
-}
-
-.historial-pedidos .historial-tabla td {
-    padding: 20px 15px;
-    border-bottom: 1px solid #eeeeee;
-    font-size: 14px;
-    vertical-align: middle;
-}
-
-.historial-pedidos .historial-tabla tr:last-child td {
-    border-bottom: none;
-}
-
-.historial-pedidos .historial-tabla tbody tr:hover {
-    background-color: #fafafa;
-}
-
-.historial-pedidos .historial-tabla ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-/* ESTADO DEL PEDIDO */
-
-.historial-pedidos .historial-estado {
-    display: inline-block;
-    background-color: #eeeeee;
-    border-radius: 20px;
-    padding: 7px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-/* BOTON VER DETALLE */
-
-.historial-pedidos .historial-boton-detalle {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #222222;
     background-color: transparent;
     border: none;
-    font-weight: 600;
-    text-decoration: underline;
+    font-size: 27px;
+    font-weight: 700;
+    padding: 0 10px 32px 0;
+    text-align: left;
+}
+
+/* ANCHO DE LAS COLUMNAS */
+
+.historial-pedidos .historial-tabla th:nth-child(1) {
+    width: 14%;
+}
+
+.historial-pedidos .historial-tabla th:nth-child(2) {
+    width: 13%;
+}
+
+.historial-pedidos .historial-tabla th:nth-child(3) {
+    width: 18%;
+}
+
+.historial-pedidos .historial-tabla th:nth-child(4) {
+    width: 10%;
+}
+
+.historial-pedidos .historial-tabla th:nth-child(5) {
+    width: 17%;
+}
+
+.historial-pedidos .historial-tabla th:nth-child(6) {
+    width: 28%;
+}
+
+/* FILAS COMPACTAS */
+
+.historial-pedidos .historial-tabla td {
+    padding: 3px 10px 3px 0;
+    border: none;
+    background-color: transparent;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+/* IDENTIFICADOR DEL PEDIDO */
+
+.historial-pedidos .historial-pedido-id {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #000000;
+    font: inherit;
+    text-align: left;
     cursor: pointer;
+}
+
+.historial-pedidos .historial-pedido-id:hover {
+    text-decoration: underline;
+}
+
+/* ACCIONES */
+
+.historial-pedidos .historial-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.historial-pedidos .historial-acciones button {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #000000;
+    font: inherit;
+}
+
+.historial-pedidos .historial-acciones button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
 }
 
 /* DETALLE DEL PEDIDO */
 
 .historial-pedidos .historial-detalle {
-    margin-top: 25px;
-    padding: 25px;
+    max-width: 800px;
+    margin-top: 35px;
+    padding: 24px;
     border: 1px solid #dddddd;
-    border-radius: 8px;
+    border-radius: 12px;
     background-color: #ffffff;
 }
 
 .historial-pedidos .historial-detalle h2 {
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 700;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
 }
 
 .historial-pedidos .historial-detalle h3 {
-    font-size: 18px;
-    font-weight: 600;
-    margin-top: 22px;
-    margin-bottom: 15px;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 20px 0 12px;
 }
 
 .historial-pedidos .historial-detalle p {
-    margin-bottom: 8px;
-    line-height: 1.6;
+    margin: 5px 0;
+    font-size: 14px;
 }
 
-/* PRODUCTOS DEL PEDIDO */
+/* PRODUCTOS DEL DETALLE */
 
 .historial-pedidos .historial-producto {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 15px 0;
-    border-bottom: 1px solid #eeeeee;
+    gap: 15px;
+    padding: 12px 0;
 }
 
 .historial-pedidos .historial-producto img {
@@ -145,39 +191,47 @@
 /* HISTORIAL VACIO */
 
 .historial-pedidos .historial-vacio {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 300px;
-    gap: 18px;
+    padding: 70px 20px;
     text-align: center;
-    color: #555555;
 }
 
 .historial-pedidos .historial-vacio h2 {
-    font-size: 23px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* POSICION DEL BOTON VOLVER AL INICIO */
+
+.historial-pedidos .historial-pie {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 120px;
+    padding-right: 8px;
 }
 
 /* BOTON VOLVER AL INICIO */
 
 .historial-pedidos .historial-boton-inicio {
-    display: block;
-    margin: 35px auto 0;
-    padding: 13px 25px;
-    min-width: 200px;
-    border: 1px solid #222222;
-    border-radius: 6px;
-    color: #ffffff;
-    background-color: #222222;
-    font-size: 16px;
-    font-weight: 600;
+    min-width: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 6px 16px 6px 30px;
+    border: 2px solid #000000;
+    border-radius: 30px;
+    background-color: #d9d9d9;
+    color: #000000;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 500;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .historial-pedidos .historial-boton-inicio:hover {
-    background-color: #444444;
+    background-color: #bfbfbf;
 }
 
 .historial-pedidos button:focus-visible {
@@ -185,24 +239,114 @@
     outline-offset: 3px;
 }
 
-/* DISEÑO RESPONSIVE */
+/* DISENO RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .historial-pedidos {
+        padding: 20px;
+    }
+
+    .historial-pedidos .historial-tabla th {
+        font-size: 22px;
+    }
+
+    .historial-pedidos .historial-pie {
+        margin-top: 70px;
+    }
+}
 
 @media (max-width: 600px) {
 
-    .historial-pedidos {
-        padding: 25px 15px;
-    }
-
     .historial-pedidos h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
-    .historial-pedidos .historial-detalle {
-        padding: 18px;
+    .historial-pedidos .historial-tabla-contenedor {
+        margin-top: 35px;
     }
 
-    .historial-pedidos .historial-boton-inicio {
-        width: 100%;
-        max-width: 300px;
+    .historial-pedidos .historial-tabla td {
+        font-size: 12px;
     }
+
+    .historial-pedidos .historial-pie {
+        justify-content: center;
+        margin-top: 50px;
+    }
+}
+
+
+/* ACCIONES HABILITADAS */
+
+.historial-pedidos .historial-acciones button {
+    color: #000000;
+    cursor: pointer;
+    opacity: 1;
+    transition: color 0.2s;
+}
+
+.historial-pedidos .historial-acciones button:hover {
+    text-decoration: underline;
+    color: #555555;
+}
+
+/* MENSAJES */
+
+.historial-pedidos .historial-mensaje {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-left: 3px solid #222222;
+    font-size: 14px;
+}
+
+/* FORMULARIO DE INCIDENCIAS Y RESEÑAS */
+
+.historial-pedidos .historial-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.historial-pedidos .historial-formulario label {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.historial-pedidos .historial-formulario textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #222222;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 14px;
+    resize: vertical;
+}
+
+.historial-pedidos .historial-formulario-acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.historial-pedidos .historial-formulario-acciones button,
+.historial-pedidos .historial-cerrar-detalle {
+    padding: 7px 20px;
+    border: 1px solid #000000;
+    border-radius: 25px;
+    background-color: #d9d9d9;
+    color: #000000;
+    cursor: pointer;
+}
+
+.historial-pedidos .historial-formulario-acciones button:hover,
+.historial-pedidos .historial-cerrar-detalle:hover {
+    background-color: #bfbfbf;
+}
+
+.historial-pedidos .historial-cerrar-detalle {
+    margin-top: 20px;
 }

@@ -2,209 +2,249 @@
 /* CONTENEDOR PRINCIPAL */
 
 .confirmacion-compra {
+    position: relative;
     width: 100%;
-    max-width: 900px;
+    max-width: 1440px;
+    min-height: 75vh;
     margin: 0 auto;
-    padding: 40px 24px;
-    min-height: 65vh;
+    padding: 20px 28px 50px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: #222222;
+    color: #000000;
     text-align: center;
     box-sizing: border-box;
 }
 
-/* PASOS DE COMPRA */
+/* PASOS DEL PROCESO DE COMPRA */
 
 .confirmacion-compra .confirmacion-pasos {
     display: flex;
-    justify-content: space-between;
-    width: 100%;
-    max-width: 550px;
-    margin-bottom: 35px;
-    gap: 15px;
-}
-
-.confirmacion-compra .confirmacion-paso {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    color: #218548;
-    font-weight: 600;
-}
-
-/* ICONO DE CONFIRMACION */
-
-.confirmacion-compra .confirmacion-icono {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: #218548;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    align-self: flex-start;
+    gap: 24px;
     margin-bottom: 24px;
 }
 
-/* TITULOS Y MENSAJES */
-
-.confirmacion-compra h1 {
-    font-size: 32px;
+.confirmacion-compra .confirmacion-paso {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
     font-weight: 700;
-    margin-bottom: 15px;
+    white-space: nowrap;
 }
 
-.confirmacion-compra > p {
-    font-size: 16px;
-    line-height: 1.6;
-    margin-bottom: 10px;
+.confirmacion-compra .confirmacion-circulo {
+    width: 11px;
+    height: 11px;
+    border: 1px solid #000000;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.confirmacion-compra .activo .confirmacion-circulo {
+    background-color: #000000;
+}
+
+.confirmacion-compra .confirmacion-linea {
+    width: 45px;
+    height: 1px;
+    background-color: #000000;
+}
+
+/* TITULO PRINCIPAL */
+
+.confirmacion-compra h1 {
+    margin: 0 0 36px;
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+/* ICONO VERDE DE CONFIRMACION */
+
+.confirmacion-compra .confirmacion-icono {
+    width: clamp(180px, 24vw, 320px);
+    aspect-ratio: 1;
+    background-color: #61c900;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    color: #ffffff;
+}
+
+.confirmacion-compra .confirmacion-icono svg {
+    width: 65%;
+    height: 65%;
+}
+
+/* MENSAJE DE AGRADECIMIENTO */
+
+.confirmacion-compra h2 {
+    color: #61c900;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 5px;
 }
 
 .confirmacion-compra .confirmacion-numero {
-    font-size: 18px;
+    font-size: 13px;
+    margin: 0;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+/* CORREO ELECTRONICO */
+
+.confirmacion-compra .confirmacion-correo {
+    font-size: 13px;
+    margin: 40px 0 15px;
+    overflow-wrap: anywhere;
 }
 
 /* RESUMEN DEL PEDIDO */
 
 .confirmacion-compra .confirmacion-resumen {
     width: 100%;
-    max-width: 720px;
-    margin: 30px 0;
-    padding: 24px;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
+    max-width: 340px;
+    border: 2px solid #000000;
+    border-radius: 48px;
+    padding: 26px;
     text-align: left;
-    background-color: #ffffff;
+    box-sizing: border-box;
 }
 
-.confirmacion-compra .confirmacion-resumen h2 {
-    font-size: 21px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-/* PRODUCTOS */
+/* PRODUCTOS DEL PEDIDO */
 
 .confirmacion-compra .confirmacion-producto {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 20px 0;
-    border-bottom: 1px solid #dddddd;
+    padding: 7px 0 17px;
 }
 
-.confirmacion-compra .confirmacion-producto img {
-    width: 75px;
-    height: 105px;
-    object-fit: contain;
-}
-
-.confirmacion-compra .confirmacion-producto-info {
-    flex: 1;
-}
-
-.confirmacion-compra .confirmacion-producto-info h3 {
-    font-size: 17px;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.confirmacion-compra .confirmacion-producto-info p {
-    color: #555555;
+.confirmacion-compra .confirmacion-producto h3 {
     font-size: 14px;
-    margin: 4px 0;
+    font-weight: 500;
+    margin: 0 0 4px;
 }
 
-/* TOTAL */
+.confirmacion-compra .confirmacion-producto p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* TOTAL DEL PEDIDO */
 
 .confirmacion-compra .confirmacion-total {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
-    font-size: 19px;
-    font-weight: 700;
-    padding-top: 24px;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dddddd;
+    font-size: 14px;
 }
 
-/* BOTONES */
+/* ESTILO COMPARTIDO DE LOS BOTONES */
 
-.confirmacion-compra .confirmacion-acciones {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-}
-
-.confirmacion-compra .confirmacion-boton-principal,
-.confirmacion-compra .confirmacion-boton-secundario {
-    padding: 13px 24px;
-    min-width: 180px;
-    border: 1px solid #222222;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: 600;
+.confirmacion-compra .confirmacion-boton {
+    background-color: #d9d9d9;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 30px;
+    padding: 7px 18px;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s;
 }
 
-.confirmacion-compra .confirmacion-boton-principal {
-    background-color: #222222;
-    color: #ffffff;
+.confirmacion-compra .confirmacion-boton:hover {
+    background-color: #bfbfbf;
 }
 
-.confirmacion-compra .confirmacion-boton-secundario {
-    background-color: #ffffff;
-    color: #222222;
-}
-
-.confirmacion-compra .confirmacion-boton-principal:hover {
-    background-color: #444444;
-}
-
-.confirmacion-compra .confirmacion-boton-secundario:hover {
-    background-color: #eeeeee;
-}
-
-.confirmacion-compra button:focus-visible {
+.confirmacion-compra .confirmacion-boton:focus-visible {
     outline: 2px solid #2563eb;
-    outline-offset: 3px;
+    outline-offset: 4px;
+}
+
+/* BOTON VER ORDEN */
+
+.confirmacion-compra .confirmacion-ver-orden {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+/* BOTON VOLVER AL INICIO */
+
+.confirmacion-compra .confirmacion-acciones {
+    display: flex;
+    justify-content: flex-end;
+    align-self: stretch;
+    margin-top: -48px;
+}
+
+.confirmacion-compra .confirmacion-boton-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-width: 210px;
 }
 
 /* DISEÑO RESPONSIVE */
 
+@media (max-width: 900px) {
+
+    .confirmacion-compra .confirmacion-acciones {
+        justify-content: center;
+        margin-top: 30px;
+    }
+}
+
 @media (max-width: 600px) {
 
     .confirmacion-compra {
-        padding: 25px 16px;
+        padding: 20px 16px 35px;
     }
 
-    .confirmacion-compra h1 {
-        font-size: 26px;
-    }
-
-    .confirmacion-compra .confirmacion-resumen {
-        padding: 15px;
-    }
-
-    .confirmacion-compra .confirmacion-producto {
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .confirmacion-compra .confirmacion-producto img {
-        width: 55px;
-        height: 80px;
-    }
-
-    .confirmacion-compra .confirmacion-acciones {
-        flex-direction: column;
+    .confirmacion-compra .confirmacion-pasos {
+        gap: 9px;
+        align-self: center;
     }
 
     .confirmacion-compra .confirmacion-paso {
-        font-size: 13px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .confirmacion-compra .confirmacion-linea {
+        width: 15px;
+    }
+
+    .confirmacion-compra .confirmacion-circulo {
+        width: 8px;
+        height: 8px;
+    }
+
+    .confirmacion-compra h1 {
+        font-size: 23px;
+        margin-bottom: 25px;
+    }
+
+    .confirmacion-compra h2 {
+        font-size: 18px;
+    }
+
+    .confirmacion-compra .confirmacion-resumen {
+        border-radius: 30px;
+        padding: 22px;
+    }
+
+    .confirmacion-compra .confirmacion-boton-inicio {
+        justify-content: center;
     }
 }
