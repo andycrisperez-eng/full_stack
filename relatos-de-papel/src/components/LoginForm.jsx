@@ -3,9 +3,17 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../hooks/useCart.js";
 import "../styles/Login.css";
 
+// Usuario de prueba. Sus datos vienen precargados para que "Iniciar sesión"
+// entre directamente y no frene el flujo de compra.
+const DEMO_USER = {
+  name: "Pablo",
+  email: "pablo@hotmail.com",
+  password: "123456"
+};
+
 function LoginForm() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState(DEMO_USER.email);
+  const [password, setPassword] = useState(DEMO_USER.password);
   const [error, setError] = useState(false);
 
   const navigate = useNavigate();
@@ -15,10 +23,9 @@ function LoginForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Usuario existente de prueba
     if (
-      email === "pablo@hotmail.com" &&
-      password === "123456"
+      email === DEMO_USER.email &&
+      password === DEMO_USER.password
     ) {
       setError(false);
 
@@ -26,13 +33,14 @@ function LoginForm() {
       sessionStorage.setItem(
         "user",
         JSON.stringify({
-          name: "Pablo",
+          name: DEMO_USER.name,
           email: email
         })
       );
 
       changeAccount(email);
-      navigate(state?.from === "/checkout" ? "/checkout" : "/profile", { replace: true });
+      // Si venía del proceso de compra (/checkout o /checkout/payment), vuelve a él
+      navigate(state?.from?.startsWith("/checkout") ? state.from : "/profile", { replace: true });
 
     } else {
       setError(true);
