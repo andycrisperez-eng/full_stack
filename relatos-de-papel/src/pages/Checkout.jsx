@@ -1,50 +1,31 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { BookCover } from '../components/BookCover.jsx'
-import { OrderTotals } from '../components/OrderTotals.jsx'
+import { useState } from 'react'
+import { Link, Outlet } from 'react-router-dom'
 import { useCart } from '../hooks/useCart.js'
-import { Button } from '../libs/ui/index.js'
-import { formatPrice } from '../utils/format.js'
+import { getDiscount } from '../utils/coupons.js'
 
+import '../styles/Checkout.css'
+
+/**
+ * Proceso de compra (P6 envío → P7 pago).
+ * Guarda los datos de envío y el cupón mientras el usuario pasa de un paso a otro
+ * y se los da a cada paso con useCheckout().
+ */
 export function Checkout() {
-  const { items, canCheckout, openCart, clearCart, total } = useCart()
-  const navigate = useNavigate()
+  const { items, subtotal } = useCart()
+  const [shipping, setShipping] = useState(null)
+  const [coupon, setCoupon] = useState(null)
 
-  function pay() {
-    if (!canCheckout) return
-    window.alert('Tu pedido se ha realizado correctamente.')
-    clearCart()
-    navigate('/home', { replace: true })
+  if (items.length === 0) {
+    return (
+      <section className="checkout-empty">
+        <h1 className="checkout-title">Pasos de compra</h1>
+        <p>Tu carrito está vacío.</p>
+        <Link to="/home">Volver al catálogo</Link>
+      </section>
+    )
   }
 
-  return (
-    <section className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-7">
-      <Link to="/home" className="underline underline-offset-4">Volver al catálogo</Link>
-      <h1 className="my-6 text-3xl font-bold">Resumen del pedido</h1>
-      {items.length === 0 ? <p>Tu carrito está vacío.</p> : (
-        <div className="grid items-start gap-8 lg:grid-cols-[1fr_20rem]">
-          <ul className="divide-y divide-border border-y border-border">
-            {items.map((item) => (
-              <li key={item.id + item.format} className="grid grid-cols-[4rem_1fr_auto] gap-4 py-5">
-                <BookCover book={item} className="rounded-sm" />
-                <div>
-                  <h2 className="font-semibold">{item.title}</h2>
-                  <p className="text-muted-foreground">{item.author}</p>
-                  <p>{item.format === 'digital' ? 'Digital' : 'Físico'} · {item.quantity} × {formatPrice(item.price)}</p>
-                </div>
-                <strong>{item.quantity > item.stock ? 'Agotado' : formatPrice(item.quantity * item.price)}</strong>
-              </li>
-            ))}
-          </ul>
-          <div className="grid gap-5 rounded-lg bg-muted p-5">
-            <OrderTotals />
-            {!canCheckout && <p role="alert">Retira los artículos agotados para continuar.</p>}
-            <Button severity="contrast" rounded disabled={!canCheckout} onClick={pay}>
-              Pagar {formatPrice(total)}
-            </Button>
-            <button type="button" className="underline underline-offset-4" onClick={openCart}>Editar carrito</button>
-          </div>
-        </div>
-      )}
-    </section>
-  )
+  const discount = getDiscount(subtotal, coupon)
+
+  return <Outlet context={{ shipping, setShipping, coupon, setCoupon, discount }} />
 }

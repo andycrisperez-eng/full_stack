@@ -3,6 +3,8 @@ import { Layout } from './components/Layout.jsx'
 import { BookDetail } from './pages/BookDetail.jsx'
 import { Cart } from './pages/Cart.jsx'
 import { Checkout } from './pages/Checkout.jsx'
+import { CheckoutPayment } from './pages/CheckoutPayment.jsx'
+import { CheckoutShipping } from './pages/CheckoutShipping.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import { Home } from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
@@ -37,7 +39,10 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/book/:id" element={<BookDetail />} />
-          <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+          <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>}>
+            <Route index element={<CheckoutShipping />} />
+            <Route path="payment" element={<CheckoutPayment />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<Navigate to="/home" replace />} />
