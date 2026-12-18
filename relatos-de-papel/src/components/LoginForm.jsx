@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import "../styles/Login.css";
 
 function LoginForm() {
@@ -86,6 +86,16 @@ function LoginForm() {
           required
         />
       </div>
+      <div className="form-options">
+
+  <Link
+    to="/forgot-password"
+    className="forgot-password-link"
+  >
+    ¿Olvidaste tu contraseña?
+  </Link>
+
+</div>
 
       {error && (
         <div className="error-message" role="alert">

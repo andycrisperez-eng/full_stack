@@ -160,4 +160,39 @@
 .login-card:has(.error-message) .form-options {
   margin-bottom: 10px;
 }
+/* Recuperar contraseña */
 
+.form-options {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 15px;
+}
+
+.forgot-password-link {
+  font-size: 10px;
+  color: #111111;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.forgot-password-link:hover {
+  color: #777777;
+}
+
+/* Registro */
+
+.register-text {
+  margin-top: 12px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.register-text a {
+  color: #111111;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.register-text a:hover {
+  color: #777777;
+}
