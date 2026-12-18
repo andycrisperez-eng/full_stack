@@ -9,7 +9,7 @@ export function Header() {
   const cartTotal = 0
 
   return (
-    <header className="bg-muted">
+    <header className="bg-muted font-sans text-foreground">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-8 gap-y-3 px-4 py-4 sm:px-7">
         <RouterLink to="/home" className="text-3xl font-medium tracking-tight whitespace-nowrap italic sm:text-4xl">
           Relatos de Papel
@@ -32,3 +32,6 @@ export function Header() {
     </header>
   )
 }
+
+// Las páginas de acceso (Login, Register, ForgotPassword) lo importan por defecto
+export default Header

@@ -1,19 +1,30 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout.jsx'
 import { BookDetail } from './pages/BookDetail.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
 import { Home } from './pages/Home.jsx'
+import Login from './pages/Login.jsx'
+import Register from './pages/Register.jsx'
 
-// Rutas mínimas para trabajar el catálogo (P2).
-// P1 añade Landing (/), Login, ProtectedRoute y AuthContext; P3 y P4 el resto.
+import './App.css'
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Acceso: estas páginas ya incluyen su propia cabecera y pie */}
+        {/* Provisional: "/" muestra el login hasta que exista la Landing */}
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+
+        {/* Catálogo y libro: cabecera y pie desde Layout */}
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/book/:id" element={<BookDetail />} />
         </Route>
-        {/* Provisional hasta que exista la Landing */}
+
         <Route path="*" element={<Navigate to="/home" replace />} />
       </Routes>
     </BrowserRouter>

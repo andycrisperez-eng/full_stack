@@ -5,6 +5,8 @@
   --font-sans: 'IBM Plex Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Tailwind ya reinicia márgenes, rellenos y box-sizing (preflight). */
+
 html {
   scroll-behavior: smooth;
 }
@@ -17,5 +19,23 @@ html {
 
 body {
   margin: 0;
+  min-width: 320px;
   @apply bg-surface font-sans text-foreground antialiased;
+}
+
+/* Contenedor de React: ocupa toda la altura y apila el contenido */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Formularios: heredan la fuente y los botones activos muestran la mano */
+input,
+button {
+  font-family: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
 }

@@ -1,0 +1,50 @@
+
+/* CONTENEDOR GENERAL */
+.page-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* CONTENIDO PRINCIPAL */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 15px;
+}
+
+/* TÍTULO */
+.main-content h1 {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 25px;
+}
+
+/* TEXTO DE REGISTRO */
+.register-text {
+  font-size: 10px;
+  margin-top: 7px;
+}
+
+.register-text a {
+  color: #111111;
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .main-content {
+    padding: 45px 12px;
+  }
+
+  .main-content h1 {
+    font-size: 18px;
+  }
+}
