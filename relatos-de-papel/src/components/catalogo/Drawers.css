@@ -1,0 +1,161 @@
+
+/* PANEL LATERAL */
+
+.drawer-catalogo {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 340px;
+    max-width: 100%;
+    height: 100dvh;
+    background-color: #ffffff;
+    color: #222222;
+    box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-sizing: border-box;
+    animation: entrada-drawer-catalogo 0.25s ease-out;
+}
+
+/* ENCABEZADO */
+
+.drawer-catalogo .drawer-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dddddd;
+    margin-bottom: 22px;
+}
+
+.drawer-catalogo .drawer-encabezado h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* BOTON DE CIERRE */
+
+.drawer-catalogo .cerrar-drawer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #222222;
+    border: none;
+    border-radius: 50%;
+    padding: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.drawer-catalogo .cerrar-drawer:hover {
+    background-color: #eeeeee;
+}
+
+/* GRUPOS DE FILTROS */
+
+.drawer-catalogo .grupo-filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 0 0 22px;
+    padding: 0 0 22px;
+    border: none;
+    border-bottom: 1px solid #dddddd;
+    min-width: 0;
+}
+
+.drawer-catalogo .grupo-filtro legend {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+/* OPCIONES */
+
+.drawer-catalogo .grupo-filtro label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.drawer-catalogo input[type="radio"],
+.drawer-catalogo input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #222222;
+    cursor: pointer;
+}
+
+/* PIE DEL PANEL */
+
+.drawer-catalogo .drawer-pie {
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+/* BOTON LIMPIAR */
+
+.drawer-catalogo .boton-limpiar {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #222222;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #222222;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.drawer-catalogo .boton-limpiar:hover {
+    background-color: #eeeeee;
+}
+
+/* ACCESIBILIDAD */
+
+.drawer-catalogo button:focus-visible,
+.drawer-catalogo input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* ANIMACION DE ENTRADA */
+
+@keyframes entrada-drawer-catalogo {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 480px) {
+    .drawer-catalogo {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+/* REDUCIR MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer-catalogo {
+        animation: none;
+    }
+}

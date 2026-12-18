@@ -569,3 +569,17 @@
     min-height: 828px;
   }
 }
+
+/* Botón cancelar compra - Pago rechazado */
+
+.payment-rejected .payment-rejected-row > button:first-child {
+    background-color: #ff0000;
+    border-color: #ff0000;
+    color: #ffffff;
+}
+
+.payment-rejected .payment-rejected-row > button:first-child:hover {
+    background-color: #d90000;
+    border-color: #d90000;
+    color: #ffffff;
+}

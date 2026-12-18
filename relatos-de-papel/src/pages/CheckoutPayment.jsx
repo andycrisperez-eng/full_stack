@@ -8,6 +8,7 @@ import { PaymentRejectedDrawer } from '../components/PaymentRejectedDrawer.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { useCheckout } from '../hooks/useCheckout.js'
 import { isCardDeclined } from '../utils/payment.js'
+import { registrarPedido } from '../utils/orderStorage.js'
 
 const FORM_ID = 'payment-form'
 
@@ -29,8 +30,14 @@ const METHOD_NOTES = {
  */
 export function CheckoutPayment() {
   const navigate = useNavigate()
-  const { hasUnavailableItems, clearCart } = useCart()
-  const { shipping } = useCheckout()
+  const { 
+    items,
+    total,
+    hasUnavailableItems,
+    clearCart
+} = useCart()
+
+  const { shipping, discount } = useCheckout()
   const [method, setMethod] = useState('card')
   const [rejected, setRejected] = useState(false)
   const formRef = useRef(null)
@@ -38,20 +45,54 @@ export function CheckoutPayment() {
   // Sin datos de envío o con libros agotados, el usuario vuelve al paso 1 (P6 / P6c).
   if (!shipping || hasUnavailableItems) return <Navigate to="/checkout" replace />
 
+
   function handleSubmit(event) {
-    event.preventDefault()
 
-    const cardNumber = new FormData(event.currentTarget).get('cardNumber')
-    if (method === 'card' && isCardDeclined(cardNumber)) {
-      setRejected(true)
-      return
-    }
+      event.preventDefault()
 
-    // TODO (P9): ir a la pantalla de confirmación cuando exista.
-    window.alert('Tu pedido se ha realizado correctamente.')
-    clearCart()
-    navigate('/home', { replace: true })
+      const cardNumber = new FormData(
+          event.currentTarget
+      ).get('cardNumber')
+
+      if (method === 'card' && isCardDeclined(cardNumber)) {
+          setRejected(true)
+          return
+      }
+
+      const user = JSON.parse(
+          sessionStorage.getItem('user')
+      )
+
+      const totalFinal = Math.max(
+          0,
+          Math.round((total - discount) * 100) / 100
+      )
+
+      let pedido
+
+      try {
+          pedido = registrarPedido({
+              userEmail: user?.email,
+              items,
+              total: totalFinal
+          })
+      } catch (error) {
+          window.alert(error.message)
+          return
+      }
+
+      window.alert('Tu pedido se ha realizado correctamente.')
+
+      clearCart()
+
+      navigate('/home', {
+          replace: true,
+          state: {
+              pedidoConfirmadoId: pedido.id
+          }
+      })
   }
+
 
   // "Reintentar pago": vuelve al número de tarjeta para revisarlo y confirmar otra vez
   function reviewCard() {
@@ -65,7 +106,7 @@ export function CheckoutPayment() {
 
   // "Cancelar compra": TODO (P8): ir a "Compra cancelada" cuando exista. El carrito se conserva.
   function cancelPurchase() {
-    navigate('/home')
+    navigate('/compra-cancelada', { replace: true })
   }
 
   const action = (
