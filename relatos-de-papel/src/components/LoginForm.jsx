@@ -1,6 +1,5 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
 
 function LoginForm() {
@@ -8,23 +7,40 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Credenciales de prueba
+    // Usuario existente de prueba
     if (
       email === "pablo@hotmail.com" &&
       password === "123456"
     ) {
       setError(false);
-      alert("Inicio de sesión exitoso");
+
+      // Guardar usuario de prueba
+      sessionStorage.setItem(
+        "user",
+        JSON.stringify({
+          name: "Pablo",
+          email: email
+        })
+      );
+
+      // Redirigir al perfil
+      navigate("/profile", { replace: true });
+
     } else {
       setError(true);
     }
   };
 
   return (
-    <form className="login-card" onSubmit={handleSubmit}>
+    <form
+      className="login-card"
+      onSubmit={handleSubmit}
+    >
       <p className="form-description">
         Ingresa tus credenciales para acceder
       </p>
@@ -39,6 +55,7 @@ function LoginForm() {
           id="email"
           placeholder="ejemplo@hotmail.com"
           value={email}
+          autoComplete="email"
           onChange={(e) => {
             setEmail(e.target.value);
             setError(false);
@@ -59,6 +76,7 @@ function LoginForm() {
           id="password"
           placeholder="********"
           value={password}
+          autoComplete="current-password"
           onChange={(e) => {
             setPassword(e.target.value);
             setError(false);
@@ -68,18 +86,6 @@ function LoginForm() {
           required
         />
       </div>
-      <div className="form-options">
-
-  <label className="remember">
-    <input type="checkbox" />
-    Mantener sesión iniciada
-  </label>
-
-  <Link to="/forgot-password">
-    ¿Olvidaste tu contraseña?
-  </Link></div>
-
-      
 
       {error && (
         <div className="error-message" role="alert">
@@ -91,7 +97,10 @@ function LoginForm() {
         </div>
       )}
 
-      <button type="submit" className="login-button">
+      <button
+        type="submit"
+        className="login-button"
+      >
         Iniciar sesión
         <span className="button-arrow">›</span>
       </button>

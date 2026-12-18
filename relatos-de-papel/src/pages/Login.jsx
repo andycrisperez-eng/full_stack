@@ -1,6 +1,3 @@
-
-import { Link } from "react-router-dom";
-
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import LoginForm from "../components/LoginForm";
@@ -18,13 +15,6 @@ function Login() {
         </h1>
 
         <LoginForm />
-
-        <p className="register-text">
-          ¿No tienes cuenta?{" "}
-          <Link to="/register">
-            Regístrate
-          </Link>
-        </p>
 
       </main>
 

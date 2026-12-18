@@ -5,6 +5,8 @@ import ForgotPassword from './pages/ForgotPassword.jsx'
 import { Home } from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+import Profile from './pages/Profile.jsx'
 
 import './App.css'
 
@@ -18,7 +20,17 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+         {/* PERFIL PROTEGIDO */}
 
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+ 
         {/* Catálogo y libro: cabecera y pie desde Layout */}
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
