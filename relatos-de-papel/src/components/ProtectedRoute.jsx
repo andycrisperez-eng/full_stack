@@ -1,6 +1,7 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 
 function ProtectedRoute({ children }) {
+  const { pathname } = useLocation();
 
   let user = null;
 
@@ -14,7 +15,7 @@ function ProtectedRoute({ children }) {
 
   if (!user || !user.email || !user.name) {
 
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={{ from: pathname }} />;
 
   }
 

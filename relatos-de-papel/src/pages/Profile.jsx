@@ -7,12 +7,14 @@ import ProfileInfo from "../components/ProfileInfo";
 import OrderHistory from "../components/OrderHistory";
 
 import orders from "../data/orders";
+import { useCart } from "../hooks/useCart.js";
 
 import "../styles/Profile.css";
 
 function Profile() {
 
   const navigate = useNavigate();
+  const { changeAccount } = useCart();
 
   // Obtener el usuario autenticado
   const user = JSON.parse(
@@ -28,6 +30,7 @@ function Profile() {
   const handleLogout = () => {
 
     sessionStorage.removeItem("user");
+    changeAccount(null);
 
     navigate("/login", { replace: true });
   };

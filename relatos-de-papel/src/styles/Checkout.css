@@ -1,0 +1,571 @@
+/* PROCESO DE COMPRA: P6 envío y cupón, P7 método de pago */
+
+/* ESTRUCTURA: contenido a la izquierda, resumen a la derecha */
+
+.checkout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px 16px 32px;
+  display: grid;
+  align-items: start;
+  gap: 40px 32px;
+}
+
+.checkout-main {
+  min-width: 0;
+  max-width: 793px;
+}
+
+.checkout-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* PASOS: ● 1. Envío ─── ○ 2. Pago ─── ○ 3. Confirmación */
+
+.checkout-steps,
+.payment-methods-options {
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  font-weight: 700;
+}
+
+.checkout-steps {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 28px;
+}
+
+.checkout-steps li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.checkout-step-line {
+  display: none;
+  width: 48px;
+  border-top: 1px solid #111;
+}
+
+.checkout-step-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ● / ○ dibujados con CSS: IBM Plex Mono no trae esos glifos */
+.checkout-dot {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+}
+
+.checkout-steps li[aria-current="step"] .checkout-dot {
+  background: #111;
+}
+
+/* TARJETAS DE DATOS (envío, tarjeta) */
+
+.checkout-card {
+  border: 2px solid #111;
+  border-radius: 55px;
+  padding: 24px 24px 40px;
+}
+
+.checkout-card-title {
+  padding-left: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.shipping-form {
+  margin-top: 32px;
+}
+
+.payment-card {
+  margin-top: 20px;
+}
+
+.payment-note {
+  margin-top: 12px;
+  padding-left: 12px;
+}
+
+/* CAMPOS */
+
+.checkout-fields {
+  max-width: 664px;
+  margin-top: 6px;
+  display: grid;
+  gap: 14px 22px;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkout-field label {
+  padding-left: 12px;
+  font-weight: 700;
+}
+
+.checkout-input {
+  height: 40px;
+  min-width: 0;
+  padding: 0 12px;
+  border: 2px solid #111;
+  border-radius: 9999px;
+  background: #fff;
+  font-weight: 500;
+  font-style: italic;
+  outline: none;
+}
+
+.checkout-input::placeholder {
+  color: #777;
+}
+
+.checkout-input:focus-visible {
+  box-shadow: 0 0 0 3px rgb(17 17 17 / 0.25);
+}
+
+.checkout-input[aria-invalid="true"] {
+  border-color: #dc2626;
+}
+
+/* BOTÓN: "Continuar al pago", "Aplicar cupón", "Confirmar pago"... */
+
+.checkout-button {
+  height: 40px;
+  padding: 0 8px 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #111;
+  border-radius: 9999px;
+  background: #dedede;
+  color: #111;
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-style: italic;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.checkout-button:hover {
+  background: #bdbdbd;
+}
+
+.checkout-button:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.checkout-button img {
+  flex-shrink: 0;
+}
+
+/* Botón solo con texto (sin icono a la derecha) */
+.checkout-button--text {
+  padding: 0 20px;
+  justify-content: center;
+}
+
+/* CUPÓN */
+
+.coupon-form {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 10px;
+}
+
+.coupon-form > label {
+  width: 100%;
+  font-weight: 700;
+}
+
+.coupon-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.coupon-field .checkout-input {
+  width: 100%;
+}
+
+.coupon-message {
+  min-height: 20px;
+  font-size: 13px;
+}
+
+.coupon-applied {
+  color: #15803d;
+}
+
+.coupon-invalid {
+  color: #dc2626;
+}
+
+/* MÉTODO DE PAGO */
+
+.payment-methods {
+  margin-top: 32px;
+}
+
+.payment-methods-options {
+  padding-left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.payment-method input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 1.5px solid #111;
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.payment-method input:checked {
+  background: #111;
+}
+
+.payment-method input:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.secure-payment {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.secure-payment-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* RESUMEN DEL PEDIDO */
+
+.order-summary {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid #111;
+  border-radius: 55px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.order-summary h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.order-summary-items {
+  margin-top: 16px;
+  padding-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-bottom: 1px solid #111;
+}
+
+.order-summary-items li,
+.order-summary-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.order-summary-items .is-sold-out {
+  color: #dc2626;
+  text-decoration: line-through;
+}
+
+.order-summary-price {
+  flex-shrink: 0;
+}
+
+.order-summary-totals {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order-summary-totals .order-summary-total {
+  padding-top: 8px;
+  border-top: 1px solid #111;
+  font-weight: 700;
+}
+
+.order-summary-alert {
+  margin-top: 32px;
+  font-size: 15px;
+  color: #dc2626;
+}
+
+.order-summary-action {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* PAGO RECHAZADO: panel lateral sobre P7 */
+
+.payment-rejected {
+  width: 100%;
+  max-width: 462px;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  color: #111;
+  box-shadow: -8px 0 24px rgb(17 17 17 / 0.15);
+}
+
+.payment-rejected::backdrop {
+  background: rgb(17 17 17 / 0.35);
+}
+
+.payment-rejected-content {
+  min-height: 100%;
+  padding: 25px 20px 48px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-rejected-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.payment-rejected-header h2 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.payment-rejected-close {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+}
+
+.payment-rejected-close:hover {
+  background: rgb(17 17 17 / 0.08);
+}
+
+.payment-rejected-close:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+.payment-rejected-close svg {
+  width: 34px;
+  height: 34px;
+}
+
+.payment-rejected-status {
+  margin-top: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Círculo rojo con la X en blanco; se achica en pantallas bajas */
+.payment-rejected-icon {
+  width: min(100%, 410px, 40vh);
+  height: auto;
+  aspect-ratio: 1;
+  fill: #dc2626;
+  color: #fff;
+}
+
+/* El icono deja aire bajo el círculo: el texto sube hasta quedar pegado a él */
+.payment-rejected-status p {
+  margin-top: -24px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.payment-rejected-message {
+  margin-top: 21px;
+  font-size: 20px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.payment-rejected-actions {
+  margin-top: auto;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+}
+
+.payment-rejected-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 13px 22px;
+}
+
+.payment-rejected-actions .checkout-button {
+  min-width: 169px;
+}
+
+/* CARRITO VACÍO */
+
+.checkout-empty {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+.checkout-empty p {
+  margin-top: 24px;
+}
+
+.checkout-empty a {
+  margin-top: 16px;
+  display: inline-block;
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Solo para lectores de pantalla */
+.checkout-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 640px) {
+  .checkout,
+  .checkout-empty {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .checkout-step-line {
+    display: block;
+  }
+
+  .checkout-card {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  .checkout-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .checkout-field--wide {
+    grid-column: span 2;
+  }
+
+  .coupon-form {
+    justify-content: flex-end;
+  }
+
+  .coupon-form > label {
+    width: auto;
+    height: 40px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Crece hasta 320px; si la fila no cabe, el botón baja a la línea siguiente */
+  .coupon-field {
+    width: auto;
+    flex: 1 1 200px;
+    max-width: 320px;
+  }
+
+  .order-summary {
+    padding-left: 44px;
+    padding-right: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .checkout {
+    grid-template-columns: minmax(0, 1fr) 452px;
+  }
+
+  .checkout-aside {
+    margin-top: 48px;
+  }
+
+  .shipping-form {
+    margin-top: 120px;
+  }
+
+  .payment-methods {
+    margin-top: 76px;
+  }
+
+  .order-summary {
+    min-height: 828px;
+  }
+}
