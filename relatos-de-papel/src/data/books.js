@@ -8,13 +8,36 @@
  *
  * Portadas descargadas de Open Library (https://openlibrary.org), en public/covers/.
  */
+const REVIEW_SAMPLES = [
+  { rating: 5, author: 'Carla', text: 'Una lectura que atrapa desde el comienzo' },
+  { rating: 4, author: 'Martín', text: 'Muy recomendable para disfrutar con calma' },
+  { rating: 5, author: 'Elena', text: 'Me dejó pensando varios días' },
+  { rating: 3, author: 'Diego', text: 'Interesante, aunque esperaba otro ritmo' },
+  { rating: 4, author: 'Sofía', text: 'Una historia que vale la pena leer' },
+  { rating: 5, author: 'Andrés', text: 'Lo volvería a leer sin dudarlo' },
+  { rating: 4, author: 'Lucía', text: 'Tiene personajes memorables' },
+  { rating: 5, author: 'Mateo', text: 'Superó mis expectativas' },
+  { rating: 3, author: 'Valeria', text: 'Tiene momentos muy buenos' },
+  { rating: 4, author: 'Pablo', text: 'Una lectura agradable y recomendable' },
+  { rating: 5, author: 'Camila', text: 'Un libro al que regresaré' },
+  { rating: 4, author: 'Javier', text: 'Me gustó mucho el desarrollo' },
+  { rating: 5, author: 'Marina', text: 'Una gran experiencia de lectura' },
+  { rating: 3, author: 'Nicolás', text: 'Buen libro, con un comienzo pausado' },
+  { rating: 4, author: 'Paula', text: 'Una propuesta muy interesante' },
+  { rating: 5, author: 'Gabriel', text: 'Lo recomiendo a otros lectores' },
+  { rating: 4, author: 'Isabel', text: 'Disfruté mucho esta historia' },
+  { rating: 5, author: 'Tomás', text: 'De mis lecturas favoritas' },
+  { rating: 3, author: 'Daniela', text: 'Interesante y con buenos detalles' },
+  { rating: 4, author: 'Ricardo', text: 'Una lectura que deja huella' },
+]
+
 export const BOOKS = [
   // Novela
-  { id: 'b001', title: 'Niebla', author: 'Miguel de Unamuno', price: 12.9, cover: '/covers/b001.jpg', genre: 'Novela', year: 1914, format: 'fisico', stock: 0, description: 'Augusto Pérez descubre que es un personaje de ficción y se enfrenta a su propio autor.' },
+  { id: 'b001', title: 'Niebla', author: 'Miguel de Unamuno', price: 12.9, cover: '/covers/b001.jpg', genre: 'Novela', year: 1914, pages: 320, format: 'fisico', stock: 0, description: 'Augusto Pérez, un joven rico y desocupado, se enamora de Eugenia y ve cómo su vida se vuelve confusa. Desesperado, acude a visitar al propio autor de la novela para discutir su destino. Una obra que juega con los límites entre personaje y creador.', reviews: [{ rating: 4, author: 'Ana', text: 'Muy recomendable' }, { rating: 5, author: 'Luis', text: 'Un clásico imprescindible' }] },
   { id: 'b002', title: 'Huasipungo', author: 'Jorge Icaza', price: 16.0, cover: '/covers/b002.jpg', genre: 'Novela', year: 1934, format: 'fisico', stock: 8, description: 'Denuncia de la explotación de los indígenas en los Andes ecuatorianos.' },
   { id: 'b003', title: 'Aura', author: 'Carlos Fuentes', price: 9.99, cover: '/covers/b003.jpg', genre: 'Novela', year: 1962, format: 'digital', stock: 99, description: 'Un joven historiador acepta un trabajo en una casa antigua donde el tiempo parece detenido.' },
   { id: 'b004', title: 'Ficciones', author: 'Jorge Luis Borges', price: 14.5, cover: '/covers/b004.jpg', genre: 'Novela', year: 1944, format: 'fisico', stock: 5, description: 'Cuentos de laberintos, bibliotecas infinitas y espejos que cambiaron la literatura.' },
-  { id: 'b005', title: 'Rayuela', author: 'Julio Cortázar', price: 12.9, cover: '/covers/b005.jpg', genre: 'Novela', year: 1963, format: 'fisico', stock: 12, description: 'Una novela que se puede leer en varios órdenes, entre París y Buenos Aires.' },
+  { id: 'b005', title: 'Rayuela', author: 'Julio Cortázar', price: 12.9, cover: '/covers/b005.jpg', genre: 'Novela', year: 1963, pages: 600, format: 'fisico', stock: 12, description: 'Horacio Oliveira, un argentino en París, vaga entre tertulias de jazz, discusiones filosóficas y su relación con la Maga. Tras perderla, regresa a Buenos Aires en busca de un sentido que no encuentra. Una novela que puede leerse de principio a fin o saltando capítulos según el tablero de dirección propuesto por el autor.', reviews: [{ rating: 4, author: 'Ana', text: 'Muy recomendable' }, { rating: 5, author: 'Luis', text: 'Un clásico imprescindible' }] },
   { id: 'b006', title: 'Cien años de soledad', author: 'Gabriel García Márquez', price: 19.9, cover: '/covers/b006.jpg', genre: 'Novela', year: 1967, format: 'fisico', stock: 20, description: 'La saga de los Buendía y el pueblo de Macondo.' },
   { id: 'b007', title: 'Pedro Páramo', author: 'Juan Rulfo', price: 10.5, cover: '/covers/b007.jpg', genre: 'Novela', year: 1955, format: 'fisico', stock: 7, description: 'Juan Preciado llega a Comala buscando a su padre y encuentra un pueblo de murmullos.' },
   { id: 'b008', title: 'La casa de los espíritus', author: 'Isabel Allende', price: 18.5, cover: '/covers/b008.jpg', genre: 'Novela', year: 1982, format: 'fisico', stock: 9, description: 'Cuatro generaciones de la familia Trueba en un país sudamericano convulso.' },
@@ -61,4 +84,14 @@ export const BOOKS = [
   { id: 'b041', title: 'Dune', author: 'Frank Herbert', price: 14.9, cover: '/covers/b041.jpg', genre: 'Ciencia Ficción', year: 1965, format: 'fisico', stock: 0, description: 'Paul Atreides en Arrakis, el planeta desierto de la especia.' },
   { id: 'b042', title: 'Crónicas marcianas', author: 'Ray Bradbury', price: 10.4, cover: '/covers/b042.jpg', genre: 'Ciencia Ficción', year: 1950, format: 'fisico', stock: 7, description: 'La colonización de Marte contada en relatos encadenados.' },
   { id: 'b043', title: 'La mano izquierda de la oscuridad', author: 'Ursula K. Le Guin', price: 12.95, cover: '/covers/b043.jpg', genre: 'Ciencia Ficción', year: 1969, format: 'digital', stock: 99, description: 'Un enviado llega a Invierno, un planeta cuyos habitantes no tienen sexo fijo.' },
-]
+].map((book, index) => {
+  if (book.reviews) return book
+
+  const firstReview = (index * 3) % REVIEW_SAMPLES.length
+  const secondReview = (firstReview + 7) % REVIEW_SAMPLES.length
+
+  return {
+    ...book,
+    reviews: [REVIEW_SAMPLES[firstReview], REVIEW_SAMPLES[secondReview]].map((review) => ({ ...review })),
+  }
+})
