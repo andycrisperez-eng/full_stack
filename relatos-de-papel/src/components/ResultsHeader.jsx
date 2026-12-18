@@ -4,11 +4,15 @@ import { SORT_OPTIONS } from '../hooks/useBookSearch.js'
 import { Button } from '../libs/ui'
 
 /** Título "Resultados para…", contador y controles de orden y filtros (P2 y P2b). */
-export function ResultsHeader({ query, count, sortId, filtersOpen, onToggleFilters, showControls }) {
+export function ResultsHeader({ query, count, sortId, filtersOpen, onToggleFilters, showControls, onOpenClasificar }) {
   const [, setSearchParams] = useSearchParams()
 
   function changeSort(event) {
     const value = event.target.value
+    if (value === 'mas-opciones') {
+      onOpenClasificar()
+      return
+    }
     setSearchParams((params) => {
       if (value === 'relevancia') params.delete('orden')
       else params.set('orden', value)
@@ -40,6 +44,9 @@ export function ResultsHeader({ query, count, sortId, filtersOpen, onToggleFilte
                   {option.id === 'relevancia' ? 'Clasificar' : option.label}
                 </option>
               ))}
+              <option value="popularidad">Popularidad</option>
+              <option value="recientes">Más recientes</option>
+              <option value="mas-opciones">Más opciones…</option>
             </select>
           </label>
           <Button
