@@ -1,0 +1,208 @@
+
+/* CONTENEDOR PRINCIPAL */
+
+.historial-pedidos {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 65vh;
+    margin: 0 auto;
+    padding: 40px 24px;
+    color: #222222;
+    box-sizing: border-box;
+}
+
+/* TITULO */
+
+.historial-pedidos h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.historial-pedidos .historial-descripcion {
+    color: #555555;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+/* CONTENEDOR DE LA TABLA */
+
+.historial-pedidos .historial-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+/* TABLA DE PEDIDOS */
+
+.historial-pedidos .historial-tabla {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    text-align: left;
+}
+
+.historial-pedidos .historial-tabla th {
+    background-color: #f3f3f3;
+    font-weight: 700;
+    padding: 18px 15px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.historial-pedidos .historial-tabla td {
+    padding: 20px 15px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.historial-pedidos .historial-tabla tr:last-child td {
+    border-bottom: none;
+}
+
+.historial-pedidos .historial-tabla tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.historial-pedidos .historial-tabla ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* ESTADO DEL PEDIDO */
+
+.historial-pedidos .historial-estado {
+    display: inline-block;
+    background-color: #eeeeee;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* BOTON VER DETALLE */
+
+.historial-pedidos .historial-boton-detalle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #222222;
+    background-color: transparent;
+    border: none;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* DETALLE DEL PEDIDO */
+
+.historial-pedidos .historial-detalle {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.historial-pedidos .historial-detalle h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.historial-pedidos .historial-detalle h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 22px;
+    margin-bottom: 15px;
+}
+
+.historial-pedidos .historial-detalle p {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+/* PRODUCTOS DEL PEDIDO */
+
+.historial-pedidos .historial-producto {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.historial-pedidos .historial-producto img {
+    width: 65px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* HISTORIAL VACIO */
+
+.historial-pedidos .historial-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    gap: 18px;
+    text-align: center;
+    color: #555555;
+}
+
+.historial-pedidos .historial-vacio h2 {
+    font-size: 23px;
+    font-weight: 600;
+}
+
+/* BOTON VOLVER AL INICIO */
+
+.historial-pedidos .historial-boton-inicio {
+    display: block;
+    margin: 35px auto 0;
+    padding: 13px 25px;
+    min-width: 200px;
+    border: 1px solid #222222;
+    border-radius: 6px;
+    color: #ffffff;
+    background-color: #222222;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.historial-pedidos .historial-boton-inicio:hover {
+    background-color: #444444;
+}
+
+.historial-pedidos button:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .historial-pedidos {
+        padding: 25px 15px;
+    }
+
+    .historial-pedidos h1 {
+        font-size: 26px;
+    }
+
+    .historial-pedidos .historial-detalle {
+        padding: 18px;
+    }
+
+    .historial-pedidos .historial-boton-inicio {
+        width: 100%;
+        max-width: 300px;
+    }
+}
